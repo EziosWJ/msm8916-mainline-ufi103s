@@ -1,2 +1,30 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "msm8916-thwc-ufi103s-v03.dts"
+
+/ {
+	usb_id: usb-id {
+		compatible = "linux,extcon-usb-gpio";
+		id-gpio = <&tlmm 110 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb_id_default_state>;
+	};
+};
+
+&tlmm {
+	usb_id_default_state: usb-id-default-state {
+		pins = "gpio110";
+		function = "gpio";
+		bias-pull-up;
+		drive-strength = <8>;
+	};
+};
+
+&usb {
+	extcon = <&usb_id &usb_id>;
+	/delete-property/ usb-role-switch;
+	maximum-speed = "full-speed";
+};
+
+&usb_hs_phy {
+	extcon = <&usb_id>;
+};
